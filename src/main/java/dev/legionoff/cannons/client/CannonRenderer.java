@@ -48,7 +48,7 @@ public class CannonRenderer extends EntityRenderer<CannonEntity, CannonRenderSta
 	public void submit(CannonRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		pose.pushPose();
 		// the model faces +Z with +Y up; Minecraft yaw turns clockwise seen from above
-		pose.mulPose(Axis.YP.rotationDegrees(-state.heading));
+		pose.rotate(Axis.YP.rotationDegrees(-state.heading));
 		pose.translate(0, 0, -state.recoil);
 		collector.submitModel(models.get(state.type), state, pose, TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
