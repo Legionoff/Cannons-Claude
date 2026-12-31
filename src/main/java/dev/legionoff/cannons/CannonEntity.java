@@ -175,9 +175,9 @@ public class CannonEntity extends Entity {
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
 		if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-		if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
 		ItemStack stack = player.getItemInHand(hand);
 		Item item = stack.getItem();
+		if (!(player instanceof ServerPlayer p)) return handles(stack) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		if (heat > WARNING_HEAT && !isCoolant(item)) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 0));
 
 		if (item == Items.CLOCK) Aiming.toggle(p, this);
@@ -192,6 +192,12 @@ public class CannonEntity extends Entity {
 		else if (stack.isEmpty()) adjust(p, location);
 		else return InteractionResult.PASS;
 		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	private static boolean handles(ItemStack stack) {
+		Item item = stack.getItem();
+		return stack.isEmpty() || item == Items.CLOCK || item == Items.STICK || item == Items.GUNPOWDER || item == Items.FLINT_AND_STEEL
+				|| item == Items.TORCH || item == Items.GOLD_NUGGET || isCoolant(item) || Ammo.of(item) != null;
 	}
 
 	private static boolean isCoolant(Item item) {

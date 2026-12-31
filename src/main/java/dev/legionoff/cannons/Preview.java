@@ -11,10 +11,14 @@ import net.minecraft.world.phys.Vec3;
 
 /** Predicted trajectory, drawn only for the gunner: small yellow dots and a red ring at the impact. */
 public final class Preview {
-	private static final DustParticleOptions PATH = new DustParticleOptions(0xFFD23F, 0.7f);
-	private static final DustParticleOptions IMPACT = new DustParticleOptions(0xFF2A2A, 1.3f);
+	private static final int PATH = 0xFFD23F;
+	private static final int IMPACT = 0xFF2A2A;
 
 	private Preview() {}
+
+	private static DustParticleOptions dust(int color, double size) {
+		return new DustParticleOptions(color, (float) Math.min(4.0, size));
+	}
 
 	public static void show(ServerPlayer player, CannonEntity cannon) {
 		ServerLevel level = (ServerLevel) cannon.level();
@@ -33,14 +37,16 @@ public final class Preview {
 			double length = end.distanceTo(pos);
 			while (nextDot <= travelled + length) {
 				Vec3 p = pos.lerp(end, (nextDot - travelled) / length);
-				level.sendParticles(player, PATH, true, true, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+				// far dots are drawn bigger, otherwise they vanish
+				level.sendParticles(player, dust(PATH, 0.6 + nextDot * 0.04), true, true, p.x, p.y, p.z, 1, 0, 0, 0, 0);
 				nextDot += 1.5;
 			}
 			travelled += length;
 			if (hit.getType() != HitResult.Type.MISS) {
-				for (int i = 0; i < 16; i++) {
-					double a = i * Math.PI / 8;
-					level.sendParticles(player, IMPACT, true, true, end.x + Math.cos(a) * 0.9, end.y + 0.15, end.z + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
+				DustParticleOptions ring = dust(IMPACT, 1.2 + travelled * 0.04);
+				for (int i = 0; i < 20; i++) {
+					double a = i * Math.PI / 10;
+					level.sendParticles(player, ring, true, true, end.x + Math.cos(a) * 1.4, end.y + 0.2, end.z + Math.sin(a) * 1.4, 1, 0, 0, 0, 0);
 				}
 				level.sendParticles(player, ParticleTypes.END_ROD, true, true, end.x, end.y + 0.3, end.z, 2, 0.05, 0.2, 0.05, 0.0);
 				return;
