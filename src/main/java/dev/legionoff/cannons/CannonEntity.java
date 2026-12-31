@@ -487,7 +487,7 @@ public class CannonEntity extends Entity {
 		CannonType t = type();
 		switch (t) {
 			case CLASSIC -> {
-				drop(level, Items.BLACK_WOOL, 3);
+				drop(level, Vanilla.item("black_wool"), 3);
 				drop(level, Items.STONE_BUTTON, 2);
 				drop(level, Items.TORCH, 1);
 			}
