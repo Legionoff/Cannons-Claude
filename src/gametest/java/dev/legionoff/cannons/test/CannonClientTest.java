@@ -129,8 +129,7 @@ public class CannonClientTest implements FabricClientGameTest {
 			if (ammo == dev.legionoff.cannons.Ammo.FIREWORK_SPARK) continue;
 			server.runOnServer(s -> {
 				CannonEntity c = find(s, 0);
-				use(s, c, Items.STICK);
-				use(s, c, Items.STICK);
+				for (int i = 0; i < 3; i++) use(s, c, Items.STICK); // a full charge leaves more soot
 				use(s, c, Items.GUNPOWDER);
 				use(s, c, ammo.item());
 				use(s, c, Items.STICK);
