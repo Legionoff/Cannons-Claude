@@ -20,7 +20,9 @@ jobs:
         run: gradle build --stacktrace 2>&1 | tee /tmp/build.log
       - name: Dump signatures
         if: always()
-        run: bash ci/probe.sh /tmp/out; cp /tmp/build.log /tmp/out/
+        run: |
+          mkdir -p /tmp/out; cp /tmp/build.log /tmp/out/
+          bash ci/probe.sh /tmp/out
       - name: Publish to ci-logs
         if: always()
         run: |

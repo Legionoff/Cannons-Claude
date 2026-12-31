@@ -12,5 +12,6 @@ while read -r name; do
   [ -z "$name" ] && continue
   matches=$(grep -E "(^|/)${name//\$/\\\$}$" $out/index.txt | tr '/' '.')
   [ -z "$matches" ] && echo "MISSING $name" >> $out/missing.txt && continue
-  for m in $matches; do javap -cp "$cp" -public -protected "$m" >> $out/api.txt; done
+  for m in $matches; do javap -cp "$cp" -protected "$m" >> $out/api.txt 2>>$out/javap.err; done
 done < ci/classes.txt
+exit 0

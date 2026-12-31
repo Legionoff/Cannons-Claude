@@ -85,7 +85,7 @@ RenderType
 OverlayTexture
 Axis
 ModelLayerRegistry
-EntityModelLayerRegistry
+
 EntityRendererRegistry
 EntityRenderers
 UseBlockCallback
@@ -107,3 +107,15 @@ ClientTickEvents
 Minecraft
 Options
 CameraType
+ThrownItemRenderer
+ModelLayers
+ClientPreAttackCallback
+GameTest
+GameTestHelper
+TestServerContext
+TestClientLevelContext
+TestClientWorldContext
+ItemStackRenderState
+EntityDimensions
+SynchedEntityData
+MoverType
