@@ -119,3 +119,8 @@ ItemStackRenderState
 EntityDimensions
 SynchedEntityData
 MoverType
+ColorCollection
+TestInput
+ServerPlayerGameMode
+EntityModel
+Player

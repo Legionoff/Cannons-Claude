@@ -7,6 +7,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -16,13 +17,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.7.1
-      - name: Resolve Minecraft
-        run: gradle build --stacktrace 2>&1 | tee /tmp/build.log
+      - name: Build
+        run: |
+          mkdir -p /tmp/out
+          gradle build --stacktrace > /tmp/out/build.log 2>&1 || true
       - name: Dump signatures
+        run: bash ci/probe.sh /tmp/out
+      - name: Client game test
+        run: |
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri > /dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri)
+          timeout 900 xvfb-run -a gradle runClientGameTest --stacktrace > /tmp/out/test.log 2>&1 || true
+      - name: Collect
         if: always()
         run: |
-          mkdir -p /tmp/out; cp /tmp/build.log /tmp/out/
-          bash ci/probe.sh /tmp/out
+          mkdir -p /tmp/out/shots /tmp/out/jar
+          find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/out/shots/ \;
+          cp build/libs/*.jar /tmp/out/jar/ 2>/dev/null || true
       - name: Publish to ci-logs
         if: always()
         run: |
