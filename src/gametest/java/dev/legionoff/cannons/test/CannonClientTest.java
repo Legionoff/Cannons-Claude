@@ -167,7 +167,7 @@ public class CannonClientTest implements FabricClientGameTest {
 
 		// sneak + left click with an empty hand takes the cannon apart
 		server.runOnServer(s -> player(s).getInventory().clearContent());
-		server.runCommand("tp @a -8 " + Y + " -1.6 0 30");
+		server.runCommand("tp @a -8 " + Y + " 0.2 0 35");
 		context.waitTicks(10);
 		context.getInput().holdKey(options -> options.keyShift);
 		context.waitTicks(5);
