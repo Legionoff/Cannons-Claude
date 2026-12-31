@@ -60,6 +60,10 @@ public class CannonClientTest implements FabricClientGameTest {
 			server.runCommand("tp @a -5.0 " + Y + " 3.2 135 18");
 			context.waitTicks(20);
 			context.takeScreenshot("3_classic_close");
+			// side view of the naval carriage
+			server.runCommand("tp @a -4.4 " + Y + " 2.3 90 24");
+			context.waitTicks(20);
+			context.takeScreenshot("3b_classic_side");
 
 			// aiming: stand behind the field gun and look aside and up
 			server.runCommand("tp @a 0.5 " + Y + " -3 0 0");
