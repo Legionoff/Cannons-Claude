@@ -127,7 +127,8 @@ public class CannonEntity extends Entity {
 	}
 
 	public Vec3 muzzlePos() {
-		return position().add(0, type().pivotY, 0).add(barrelDirection().scale(type().muzzle));
+		Vec3 trunnion = position().add(0, type().pivotY, 0).add(Ballistics.direction(heading(), 0).scale(type().pivotZ));
+		return trunnion.add(barrelDirection().scale(type().muzzle));
 	}
 
 	public static String format(float angle) {
@@ -422,7 +423,7 @@ public class CannonEntity extends Entity {
 		redstoneWasOn = redstone;
 
 		if (fuse >= 0) {
-			Vec3 vent = position().add(0, type().pivotY + 0.45, 0).subtract(Ballistics.direction(heading(), 0).scale(0.4));
+			Vec3 vent = position().add(0, type().pivotY + 0.45, 0).add(Ballistics.direction(heading(), 0).scale(type().pivotZ - (type() == CannonType.CLASSIC ? 0.6 : 0.4)));
 			level.sendParticles(ParticleTypes.SMOKE, vent.x, vent.y, vent.z, 2, 0.03, 0.05, 0.03, 0.01);
 			level.sendParticles(ParticleTypes.SMALL_FLAME, vent.x, vent.y, vent.z, 1, 0.02, 0.02, 0.02, 0.005);
 			if (fuse-- == 0) {

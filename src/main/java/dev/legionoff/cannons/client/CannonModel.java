@@ -133,8 +133,12 @@ public class CannonModel extends EntityModel<CannonRenderState> {
 		wheel.addOrReplaceChild("cap", cap, PartPose.ZERO);
 	}
 
-	/** Ship style truck carriage: stepped cheeks on four small wheels. */
+	/**
+	 * Ship style truck carriage, as on a real naval gun: the trunnions rest on the tall front end of the
+	 * cheeks, which step down towards the rear. Bigger wheels in front, smaller ones at the back.
+	 */
 	private static void navalGun(PartDefinition root) {
+		float pivot = (float) CannonType.CLASSIC.pivotZ * 16; // trunnion, in front of the centre
 		CubeListBuilder barrel = CubeListBuilder.create();
 		box(barrel, IRON, -1.5f, -1.5f, -15, 3, 3, 3);
 		tube(barrel, IRON, 9, -12, 11);
@@ -146,24 +150,27 @@ public class CannonModel extends EntityModel<CannonRenderState> {
 		tube(barrel, DARK_IRON, 8.5f, 24, 4);
 		box(barrel, DARK_IRON, -1.5f, -1.5f, 27.2f, 3, 3, 1);
 		box(barrel, DARK_IRON, -7, -1.5f, -1.5f, 14, 3, 3);
-		root.addOrReplaceChild("barrel", barrel, PartPose.offset(0, 12, 0));
+		root.addOrReplaceChild("barrel", barrel, PartPose.offset(0, 12, pivot));
 
 		CubeListBuilder carriage = CubeListBuilder.create();
 		for (float x : new float[] {5, -8}) {
-			box(carriage, OAK, x, 4, -12, 3, 4, 22);
-			box(carriage, OAK, x, 8, -8, 3, 2, 14);
-			box(carriage, OAK, x, 10, -4, 3, 2.5f, 8);
-			box(carriage, DARK_IRON, x - 0.25f, 11, -2, 3.5f, 2, 4);
+			box(carriage, OAK, x, 4, pivot - 21, 3, 2.5f, 26);      // runner along the whole length
+			box(carriage, OAK, x, 6.5f, pivot - 4, 3, 6, 9);        // tall front end
+			box(carriage, OAK, x, 6.5f, pivot - 8, 3, 4.5f, 4);     // steps down to the rear
+			box(carriage, OAK, x, 6.5f, pivot - 12, 3, 3, 4);
+			box(carriage, OAK, x, 6.5f, pivot - 16, 3, 1.5f, 4);
+			box(carriage, DARK_IRON, x - 0.25f, 11, pivot - 2, 3.5f, 2, 4); // trunnion cap
 		}
-		box(carriage, OAK, -5, 4, -10, 10, 2, 16);
-		box(carriage, DARK_IRON, -10, 3, 5, 20, 2, 2);
-		box(carriage, DARK_IRON, -10, 3, -9, 20, 2, 2);
+		box(carriage, OAK, -5, 4.5f, pivot + 2, 10, 3, 3);          // front transom
+		box(carriage, OAK, -5, 4, pivot - 20, 10, 2, 4);            // rear bed, the breech swings down before it
+		box(carriage, DARK_IRON, -10, 4, pivot - 0.5f, 20, 2, 2);   // front axle
+		box(carriage, DARK_IRON, -10, 2.5f, pivot - 18, 20, 2, 2);  // rear axle
 		root.addOrReplaceChild("carriage", carriage, PartPose.ZERO);
 
-		truckWheel(root, "left0", 9.5f, 4, 6, 4);
-		truckWheel(root, "left1", 9.5f, 4, -8, 4);
-		truckWheel(root, "right0", -9.5f, 4, 6, 4);
-		truckWheel(root, "right1", -9.5f, 4, -8, 4);
+		truckWheel(root, "left0", 9.5f, 5, pivot + 0.5f, 5);
+		truckWheel(root, "left1", 9.5f, 3.5f, pivot - 17, 3.5f);
+		truckWheel(root, "right0", -9.5f, 5, pivot + 0.5f, 5);
+		truckWheel(root, "right1", -9.5f, 3.5f, pivot - 17, 3.5f);
 	}
 
 	/** Short fat barrel on a low bed. */
