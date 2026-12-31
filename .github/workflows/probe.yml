@@ -25,8 +25,8 @@ jobs:
         run: bash ci/probe.sh /tmp/out
       - name: Client game test
         run: |
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri > /dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri)
-          timeout 900 xvfb-run -a gradle runClientGameTest --stacktrace > /tmp/out/test.log 2>&1 || true
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
+          timeout 800 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX" gradle runClientGameTest --stacktrace > /tmp/out/test.log 2>&1 || true
       - name: Collect
         if: always()
         run: |
