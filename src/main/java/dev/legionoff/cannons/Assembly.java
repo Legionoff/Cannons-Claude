@@ -42,7 +42,7 @@ public final class Assembly {
 			return InteractionResult.PASS;
 		Item item = player.getMainHandItem().getItem();
 		boolean buildingItem = item == Items.TORCH || item == Items.STONE_BUTTON || item == Items.IRON_BLOCK
-				|| item == Items.BLACK_WOOL || item == Items.HEAVY_WEIGHTED_PRESSURE_PLATE || item == Items.STICK;
+				|| item == Vanilla.item("black_wool") || item == Items.HEAVY_WEIGHTED_PRESSURE_PLATE || item == Items.STICK;
 		// Look one tick later, when the placed block exists.
 		if (buildingItem) PENDING.add(new Pending(server, hit.getBlockPos().immutable(), player));
 		return InteractionResult.PASS;
@@ -64,7 +64,7 @@ public final class Assembly {
 			BlockState state = level.getBlockState(pos);
 			if (state.is(Blocks.TORCH)) {
 				if (tryBarrel(level, pos.immutable(), CannonType.IRON, Blocks.IRON_BLOCK, player)) return;
-				if (tryBarrel(level, pos.immutable(), CannonType.CLASSIC, Blocks.BLACK_WOOL, player)) return;
+				if (tryBarrel(level, pos.immutable(), CannonType.CLASSIC, Vanilla.block("black_wool"), player)) return;
 			} else if (state.is(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE)) {
 				if (tryMortar(level, pos.immutable(), player)) return;
 			}

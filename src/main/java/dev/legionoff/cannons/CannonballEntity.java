@@ -36,7 +36,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
 	public void launch(Ammo ammo, Vec3 pos, Vec3 velocity, Player owner, Entity cannon) {
 		this.ammo = ammo;
 		this.source = cannon;
-		setItem(new ItemStack(ammo == Ammo.COBBLESTONE ? Items.BLACK_CONCRETE : ammo.item()));
+		setItem(new ItemStack(ammo == Ammo.COBBLESTONE ? Vanilla.item("black_concrete") : ammo.item()));
 		setPos(pos.x, pos.y, pos.z);
 		setDeltaMovement(velocity);
 		if (owner != null) setOwner(owner);
@@ -44,7 +44,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
 
 	@Override
 	protected Item getDefaultItem() {
-		return Items.BLACK_CONCRETE;
+		return Vanilla.item("black_concrete");
 	}
 
 	@Override
@@ -108,7 +108,7 @@ public class CannonballEntity extends ThrowableItemProjectile {
 		super.onHitEntity(hit);
 		if (!(level() instanceof ServerLevel level)) return;
 		Entity target = hit.getEntity();
-		if (ammo.bullets > 1) target.invulnerableTime = 0;
+		if (ammo.bullets > 1) target.setInvulnerableTime(0);
 		target.hurtServer(level, damageSources().thrown(this, getOwner()), ammo.damage);
 		if (ammo.power > 0 && target instanceof LivingEntity living) {
 			living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 140, 1));
