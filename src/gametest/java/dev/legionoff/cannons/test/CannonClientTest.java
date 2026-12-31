@@ -105,6 +105,10 @@ public class CannonClientTest implements FabricClientGameTest {
 				check(iron != null && mortar != null, "cannons lost after reload");
 				check(mortar.type() == CannonType.MORTAR && mortar.powder() == 3 && mortar.ammo() != null, "state lost after reload");
 			});
+			// a redstone signal under the loaded mortar fires it
+			game.getServer().runCommand("setblock 8 " + (Y - 1) + " 1 redstone_block");
+			context.waitTicks(5);
+			game.getServer().runOnServer(s -> check(find(s, 8).fuseBurning(), "redstone did not light the fuse"));
 		}
 		CannonsMod.LOGGER.info("TEST PASSED");
 	}
